@@ -107,3 +107,18 @@ DSH-Spicy supports multiple databases out of the box:
 - **Tests**: H2 (fast, resets cleanly)
 
 Switching backend is one line in `application.yaml` — no code changes.
+
+
+## Support This Project 💜
+
+If DSH-Spicy helps you or your company, please consider supporting development.
+Every contribution, no matter how small, makes a real difference.
+
+| Platform | Link |
+|----------|------|
+| GitHub Sponsors | [❤️ Sponsor](https://github.com/sponsors/MerrickVeyley) |
+| Open Collective | [💚 Donate](https://opencollective.com/DSH-Spicy) |
+| Ko-fi | [☕ Buy us a coffee](https://ko-fi.com/MerrickVeyley) |
+| Patreon | [🎨 Become a patron](https://patreon.com/MerrickVeyley) |
+
+Thank you! 🙏 Every sponsor gets a shout-out in our monthly newsletter.
