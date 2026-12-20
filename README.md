@@ -131,3 +131,29 @@ Unauthorized access to systems is strictly prohibited.
 The author assumes no liability for misuse.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
+## Authentication
+
+DSH-Spicy API uses bearer tokens (JWT).
+
+### Obtain a token
+```bash
+curl -X POST https://DSH-Spicy.example.com/api/auth/login \
+  -d '{"email":"you@example.com","password":"xxx"}'
+# → {"accessToken":"...","refreshToken":"..."}
+```
+
+### Use a token
+```bash
+curl -H 'Authorization: Bearer $TOKEN' https://DSH-Spicy.example.com/api/v1/items
+```
+
+### Token Lifecycle
+| Token | TTL | Refreshable |
+|-------|-----|-------------|
+| Access | 15 min | No |
+| Refresh | 7 days | Yes (rotating) |
+
+### Scopes
+`read:items`, `write:items`, `admin:users`, `admin:system`
