@@ -88,3 +88,22 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-qwen-studio.tgz
 示例来自此前 Qwen 图像版的本机 MLX 实测。原图与编辑图的署名和 CC BY-SA 条款见 [素材说明](docs/media/CREDITS.md)。[图像操作与参数](docs/SETUP.md) · [单镜与视频库](docs/VIDEO.md) · [历史验证记录](docs/VERIFICATION.md) · [更新记录](CHANGELOG.md)。
 
 开发环境使用 Node 22.19+ 或 24+、Python 3.12。执行 `npm ci --ignore-scripts`、`npm run check`、`npm run check:privacy`、`npm run check:package`。第三方组件归属见 [NOTICE](NOTICE)，模型许可见各模型卡。
+
+
+## Database Backends
+
+DSH-Spicy supports multiple databases out of the box:
+
+| Database | Tier | Use Case |
+|----------|------|----------|
+| **PostgreSQL 16** | Production | Default, full feature set |
+| **MySQL 8** | Production | Good if already standardized |
+| **SQLite** | Development | Zero-config, single file |
+| **H2** | Testing | In-memory, fast for CI |
+
+### Recommendation
+- **Dev**: SQLite (no setup)
+- **Staging/Prod**: PostgreSQL (JSONB, partial indexes, CTEs)
+- **Tests**: H2 (fast, resets cleanly)
+
+Switching backend is one line in `application.yaml` — no code changes.
